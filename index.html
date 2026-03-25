@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>STILIST — Таны Хувийн Загвар Зөвлөгч</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080808;
+  --bg2: #0f0f0f;
+  --surface: #131313;
+  --surface2: #1a1a1a;
+  --surface3: #222;
+  --border: #252525;
+  --border2: #333;
+  --gold: #c8a96e;
+  --gold2: #e8d5a3;
+  --gold3: #96783a;
+  --cream: #f2ead8;
+  --text: #ede8df;
+  --muted: #6a6560;
+  --muted2: #888;
+  --accent: #d4956a;
+  --green: #5a9e7a;
+  --red: #c06060;
+  --radius: 14px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html { height:100%; scroll-behavior:smooth; }
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Outfit', sans-serif;
+  font-weight:300;
+  min-height:100vh;
+  min-height:-webkit-fill-available;
+  overflow-x:hidden;
+}
+
+/* Ширхэглэг эффекттэй давхар */
+body::before {
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;
+  z-index:0;
+  opacity:.6;
+}
+
+/* Толгой хэсэг */
+header {
+  position:relative;
+  padding:48px 24px 32px;
+  text-align:center;
+  border-bottom:1px solid var(--border);
+  overflow:hidden;
+  z-index:1;
+}
+header::before {
+  content:'';
+  position:absolute;
+  top:-80px; left:50%; transform:translateX(-50%);
+  width:500px; height:300px;
+  background:radial-gradient(ellipse, rgba(200,169,110,.12) 0%, transparent 70%);
+  pointer-events:none;
+}
+.header-logos {
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.college-logo-wrap,
+.itmind-logo-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.college-logo {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(200,169,110,.4);
+  box-shadow: 0 0 30px rgba(200,169,110,.15), 0 4px 20px rgba(0,0,0,.4);
+  animation: logoReveal .8s ease both;
+}
+
+.itmind-logo {
+  width: 150px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 18px rgba(0,0,0,.35));
+  animation: logoReveal .8s ease both;
+}
+
+.college-name {
+  margin-top: 10px;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted2);
+  text-align: center;
+  max-width: 220px;
+}
+
+@media (max-width: 768px) {
+  .header-logos {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .college-logo {
+    width: 130px;
+    height: 130px;
+  }
+
+  .itmind-logo {
+    width: 150px;
+  }
+}
+.logo-wrap { display:inline-block; position:relative; }
+.logo {
+  font-family:'Cormorant Garamond', serif;
+  font-size:clamp(36px,8vw,64px);
+  font-weight:600;
+  letter-spacing:0.18em;
+  background:linear-gradient(135deg, var(--gold3) 0%, var(--gold) 40%, var(--gold2) 60%, var(--gold) 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  position:relative;
+}
+.logo-sub {
+  display:block;
+  font-size:10px;
+  font-weight:400;
+  letter-spacing:0.5em;
+  text-transform:uppercase;
+  color:var(--muted2);
+  margin-top:6px;
+}
+.header-ornament {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:16px;
+  margin-top:20px;
+}
+.header-ornament::before, .header-ornament::after {
+  content:'';
+  height:1px;
+  width:80px;
+  background:linear-gradient(90deg, transparent, var(--gold3));
+}
+.header-ornament::after { transform:scaleX(-1); }
+.header-ornament span {
+  font-family:'Cormorant Garamond', serif;
+  font-size:14px;
+  color:var(--gold3);
+  letter-spacing:0.3em;
+}
+
+/* Хөл */
+.steps-wrap {
+  padding:28px 24px 0;
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:linear-gradient(180deg, var(--bg) 85%, transparent);
+  padding-bottom:16px;
+}
+.steps {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:0;
+  max-width:380px;
+  margin:0 auto;
+}
+.step {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  flex:1;
+}
+.step-dot {
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  border:1px solid var(--border2);
+  background:var(--surface);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:12px;
+  font-weight:500;
+  color:var(--muted);
+  transition:all .4s ease;
+  position:relative;
+  z-index:1;
+}
+.step.active .step-dot {
+  border-color:var(--gold);
+  background:rgba(200,169,110,.12);
+  color:var(--gold);
+  box-shadow:0 0 0 4px rgba(200,169,110,.08), 0 0 20px rgba(200,169,110,.2);
+}
+.step.done .step-dot {
+  border-color:var(--gold3);
+  background:rgba(200,169,110,.06);
+  color:var(--gold3);
+}
+.step.done .step-dot::after {
+  content:'✓';
+  position:absolute;
+  font-size:13px;
+}
+.step.done .step-dot span { display:none; }
+.step-label {
+  font-size:9px;
+  font-weight:500;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  color:var(--muted);
+  transition:color .3s;
+}
+.step.active .step-label { color:var(--gold); }
+.step-line {
+  flex:1;
+  height:1px;
+  background:var(--border2);
+  margin-bottom:22px;
+  transition:background .4s;
+  max-width:50px;
+}
+.step-line.done { background:var(--gold3); }
+
+/* Багтаамж */
+.container {
+  max-width:1000px;
+  margin:0 auto;
+  padding:28px 16px 60px;
+  position:relative;
+  z-index:1;
+}
+
+/* хэсэг */
+.section { display:none; }
+.section.active { display:block; animation:fadeIn .4s ease; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+
+/* Карт */
+.card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:28px;
+  margin-bottom:20px;
+  position:relative;
+  overflow:hidden;
+}
+.card-glow {
+  position:absolute;
+  top:-60px; right:-60px;
+  width:200px; height:200px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(200,169,110,.06) 0%, transparent 70%);
+  pointer-events:none;
+}
+.card-title {
+  font-family:'Cormorant Garamond', serif;
+  font-size:22px;
+  font-weight:600;
+  letter-spacing:0.02em;
+  margin-bottom:4px;
+  color:var(--cream);
+}
+.card-subtitle { color:var(--muted2); font-size:13px; margin-bottom:24px; line-height:1.5; }
+
+/* Камер ашиглах */
+.camera-layout {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+@media(max-width:640px){ .camera-layout { grid-template-columns:1fr; } }
+
+.video-wrapper {
+  position:relative;
+  border-radius:var(--radius);
+  overflow:hidden;
+  aspect-ratio:3/4;
+  background:#0a0a0a;
+  border:1px solid var(--border);
+}
+#video {
+  width:100%; height:100%;
+  object-fit:cover;
+  display:block;
+  transform:scaleX(-1);
+}
+#video.no-mirror { transform:none; }
+.captured-img {
+  width:100%; height:100%;
+  object-fit:cover;
+  display:none;
+  position:absolute;
+  inset:0;
+}
+
+.cam-overlay {
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:16px;
+  background:rgba(8,8,8,.75);
+  backdrop-filter:blur(4px);
+  transition:opacity .3s;
+}
+.cam-overlay.hidden { opacity:0; pointer-events:none; }
+.cam-icon-btn {
+  width:80px; height:80px;
+  border-radius:50%;
+  background:rgba(200,169,110,.1);
+  border:1.5px solid rgba(200,169,110,.5);
+  display:flex; align-items:center; justify-content:center;
+  font-size:32px;
+  cursor:pointer;
+  transition:all .2s;
+}
+.cam-icon-btn:active { background:rgba(200,169,110,.25); transform:scale(.95); }
+.cam-overlay-text {
+  font-size:12px;
+  color:rgba(200,169,110,.7);
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+}
+
+/* хүйс таних мэдээлэл харуулах хэсэг */
+.gender-detect-overlay {
+  position:absolute;
+  bottom:0; left:0; right:0;
+  padding:12px 14px;
+  background:linear-gradient(0deg, rgba(8,8,8,.95) 0%, transparent 100%);
+  display:none;
+  align-items:center;
+  gap:10px;
+  z-index:10;
+}
+.gender-detect-overlay.show { display:flex; }
+.gdo-dot {
+  width:7px; height:7px;
+  border-radius:50%;
+  background:var(--gold);
+  flex-shrink:0;
+  animation:gdopulse 1s infinite;
+}
+.gdo-dot.ok { background:var(--green); animation:none; }
+.gdo-dot.err { background:var(--red); animation:none; }
+@keyframes gdopulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.3;transform:scale(.8)} }
+.gdo-text { font-size:11px; color:var(--gold); font-weight:400; }
+.gdo-text.ok { color:var(--green); }
+.gdo-text.err { color:var(--red); }
+
+/* Утасны урд/арын камер солиход ашиглагддаг товч.  */
+.flip-btn {
+  position:absolute;
+  top:12px; right:12px;
+  z-index:20;
+  width:44px; height:44px;
+  border-radius:50%;
+  background:rgba(8,8,8,.7);
+  border:1px solid rgba(200,169,110,.4);
+  color:var(--gold);
+  font-size:20px;
+  cursor:pointer;
+  display:none;
+  align-items:center; justify-content:center;
+  backdrop-filter:blur(6px);
+  touch-action:manipulation;
+  transition:all .2s;
+}
+.flip-btn:active { background:rgba(200,169,110,.2); }
+.flip-btn.visible { display:flex; }
+@keyframes spin360 { from{transform:rotate(0)} to{transform:rotate(360deg)} }
+.flip-btn.spinning { animation:spin360 .35s ease; }
+
+/* Камерны хэсэг */
+.cam-controls { display:flex; flex-direction:column; gap:10px; }
+
+/* Үргэлжлүүлэх */
+.btn {
+  padding:14px 20px;
+  border-radius:10px;
+  border:none;
+  cursor:pointer;
+  font-family:'Outfit', sans-serif;
+  font-size:13px;
+  font-weight:500;
+  letter-spacing:0.06em;
+  transition:all .2s;
+  touch-action:manipulation;
+  -webkit-appearance:none;
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+}
+.btn-primary {
+  background:linear-gradient(135deg, #b8944e 0%, #d4aa6a 40%, #c8a85a 100%);
+  color:#1a1000;
+  font-weight:600;
+  box-shadow:0 4px 20px rgba(200,169,110,.2);
+}
+.btn-primary:active { opacity:.88; transform:scale(.99); }
+.btn-secondary {
+  background:var(--surface2);
+  color:var(--text);
+  border:1px solid var(--border2);
+}
+.btn-secondary:active { background:var(--surface3); }
+.btn-outline {
+  background:transparent;
+  color:var(--gold);
+  border:1px solid rgba(200,169,110,.35);
+}
+.btn-outline:active { background:rgba(200,169,110,.06); }
+
+/* зураг оруулах */
+.upload-zone {
+  border:1.5px dashed var(--border2);
+  border-radius:var(--radius);
+  padding:24px 16px;
+  text-align:center;
+  cursor:pointer;
+  transition:all .3s;
+  position:relative;
+  background:var(--surface2);
+}
+.upload-zone:active, .upload-zone:hover {
+  border-color:rgba(200,169,110,.5);
+  background:rgba(200,169,110,.04);
+}
+.upload-zone input {
+  position:absolute; inset:0;
+  opacity:0; cursor:pointer;
+  font-size:16px;
+}
+.upload-icon { font-size:28px; margin-bottom:8px; }
+.upload-text { color:var(--muted2); font-size:12px; line-height:1.7; }
+.upload-text strong { color:var(--gold); font-weight:500; }
+
+/* Divider */
+.divider {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  margin:4px 0;
+}
+.divider::before, .divider::after {
+  content:''; flex:1;
+  height:1px; background:var(--border2);
+}
+
+/* алдаа & status */
+.error-box {
+  background:rgba(192,96,96,.08);
+  border:1px solid rgba(192,96,96,.25);
+  border-radius:8px;
+  padding:10px 14px;
+  font-size:12px;
+  color:#e08080;
+  line-height:1.5;
+  display:none;
+}
+.error-box.show { display:block; }
+#photo-status { font-size:12px; color:var(--muted2); text-align:center; min-height:16px; }
+
+/* хэсэг 2 —  */
+.gender-auto-badge {
+  display:none;
+  align-items:center;
+  gap:10px;
+  padding:10px 14px;
+  border-radius:10px;
+  background:rgba(200,169,110,.07);
+  border:1px solid rgba(200,169,110,.2);
+  margin-bottom:20px;
+  font-size:12px;
+  color:var(--gold2);
+}
+.gender-auto-badge.show { display:flex; }
+.badge-dot {
+  width:7px; height:7px;
+  border-radius:50%;
+  background:var(--gold);
+  flex-shrink:0;
+  animation:gdopulse 1.2s infinite;
+}
+.badge-dot.done { background:var(--green); animation:none; }
+
+.form-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+@media(max-width:540px){ .form-grid { grid-template-columns:1fr; } }
+
+.form-group { display:flex; flex-direction:column; gap:6px; }
+label {
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--muted2);
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.auto-tag {
+  font-size:8px;
+  padding:1px 6px;
+  border-radius:20px;
+  background:rgba(200,169,110,.15);
+  border:1px solid rgba(200,169,110,.3);
+  color:var(--gold);
+  letter-spacing:0.1em;
+  display:none;
+}
+input[type="number"], select {
+  background:var(--surface2);
+  border:1px solid var(--border2);
+  border-radius:10px;
+  padding:13px 14px;
+  color:var(--text);
+  font-family:'Outfit', sans-serif;
+  font-size:16px;
+  font-weight:300;
+  outline:none;
+  transition:border-color .2s, box-shadow .2s;
+  width:100%;
+  -webkit-appearance:none;
+}
+input[type="number"]:focus, select:focus {
+  border-color:rgba(200,169,110,.5);
+  box-shadow:0 0 0 3px rgba(200,169,110,.06);
+}
+select option { background:#1a1a1a; }
+
+/* хэсэг 3 — үр дүн */
+.restart-btn {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  color:var(--muted2);
+  font-size:12px;
+  cursor:pointer;
+  margin-bottom:28px;
+  padding:8px 12px;
+  border-radius:8px;
+  border:1px solid var(--border);
+  background:var(--surface);
+  transition:all .2s;
+  letter-spacing:0.05em;
+}
+.restart-btn:active { color:var(--gold); border-color:rgba(200,169,110,.3); }
+
+.result-layout {
+  display:grid;
+  grid-template-columns:200px 1fr;
+  gap:20px;
+  align-items:start;
+  margin-bottom:20px;
+}
+@media(max-width:620px){ .result-layout { grid-template-columns:1fr; } }
+
+.photo-wrap {
+  position:relative;
+  border-radius:var(--radius);
+  overflow:hidden;
+  aspect-ratio:3/4;
+  border:1px solid var(--border);
+}
+.photo-wrap img { width:100%; height:100%; object-fit:cover; }
+.photo-wrap-label {
+  position:absolute;
+  bottom:12px; left:50%;
+  transform:translateX(-50%);
+  background:rgba(8,8,8,.85);
+  border:1px solid rgba(200,169,110,.3);
+  border-radius:20px;
+  padding:4px 14px;
+  font-size:10px;
+  color:var(--gold);
+  letter-spacing:0.2em;
+  white-space:nowrap;
+  backdrop-filter:blur(6px);
+}
+
+/* BMI card */
+.bmi-block {
+  background:var(--surface2);
+  border-radius:10px;
+  padding:16px;
+  border:1px solid var(--border);
+  margin-bottom:14px;
+}
+.bmi-number {
+  font-family:'Cormorant Garamond', serif;
+  font-size:36px;
+  font-weight:600;
+  color:var(--gold);
+  line-height:1;
+}
+.bmi-cat { font-size:13px; color:var(--muted2); margin-top:2px; }
+.bmi-track {
+  height:5px;
+  background:var(--border2);
+  border-radius:4px;
+  margin-top:12px;
+  position:relative;
+  overflow:visible;
+}
+.bmi-fill {
+  height:100%;
+  border-radius:4px;
+  width:0;
+  transition:width 1.2s cubic-bezier(.4,0,.2,1);
+  background:linear-gradient(90deg,#5a9e7a,#c8a96e,#d4956a,#c06060);
+}
+.bmi-dot {
+  position:absolute;
+  top:-5px;
+  width:15px; height:15px;
+  border-radius:50%;
+  background:var(--cream);
+  border:2px solid var(--gold);
+  transform:translateX(-50%);
+  left:0;
+  transition:left 1.2s cubic-bezier(.4,0,.2,1);
+  box-shadow:0 2px 8px rgba(0,0,0,.5);
+}
+.bmi-labels {
+  display:flex;
+  justify-content:space-between;
+  margin-top:8px;
+  font-size:9px;
+  color:var(--muted);
+  letter-spacing:0.1em;
+}
+
+/* таг */
+.tag-row { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+.tag {
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:0.1em;
+  padding:3px 12px;
+  border-radius:20px;
+  border:1px solid;
+}
+
+/* арьсны өнгөны хэмжээ */
+.skin-card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:20px;
+}
+.skin-row {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:20px;
+  padding-bottom:16px;
+  border-bottom:1px solid var(--border);
+}
+.skin-circle {
+  width:44px; height:44px;
+  border-radius:50%;
+  border:2px solid rgba(200,169,110,.4);
+  flex-shrink:0;
+}
+.skin-info-name { font-size:14px; font-weight:500; color:var(--cream); }
+.skin-info-hex { font-size:11px; color:var(--muted2); margin-top:2px; font-family:monospace; }
+
+.palette-section-title {
+  font-size:9px;
+  letter-spacing:0.25em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:10px;
+}
+.palette-row { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+.swatch-item {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+}
+.swatch {
+  width:34px; height:34px;
+  border-radius:50%;
+  border:1.5px solid rgba(255,255,255,.08);
+  position:relative;
+}
+.swatch.avoid { opacity:.55; }
+.swatch.avoid::after {
+  content:'✕';
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:13px;
+  color:rgba(220,80,80,.9);
+}
+.swatch-label { font-size:9px; color:var(--muted); text-align:center; max-width:38px; line-height:1.2; }
+
+.season-tag {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  margin-top:4px;
+  padding:5px 14px;
+  border-radius:20px;
+  font-size:11px;
+  border:1px solid;
+}
+
+/* картны  хэмжээ */
+.outfits-card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:28px;
+  margin-bottom:20px;
+  position:relative;
+  overflow:hidden;
+}
+.outfits-header {
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  margin-bottom:20px;
+}
+.outfit-grid {
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:14px;
+}
+@media(max-width:580px){ .outfit-grid { grid-template-columns:repeat(2,1fr); gap:10px; } }
+
+.outfit-card {
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:12px;
+  overflow:hidden;
+  transition:transform .2s, border-color .2s;
+  cursor:default;
+}
+.outfit-card:active { transform:scale(.98); border-color:rgba(200,169,110,.3); }
+.outfit-emoji-bg {
+  height:110px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:52px;
+  position:relative;
+  overflow:hidden;
+}
+@media(max-width:480px){ .outfit-emoji-bg { height:86px; font-size:40px; } }
+.outfit-body { padding:12px; }
+.outfit-name { font-size:12px; font-weight:600; color:var(--cream); line-height:1.3; margin-bottom:4px; }
+.outfit-desc { font-size:11px; color:var(--muted2); margin-bottom:7px; line-height:1.4; }
+.outfit-tip {
+  font-size:10px;
+  color:var(--gold);
+  background:rgba(200,169,110,.07);
+  border:1px solid rgba(200,169,110,.15);
+  border-radius:6px;
+  padding:4px 8px;
+  line-height:1.4;
+}
+.outfit-dots { display:flex; gap:4px; margin-top:8px; }
+.outfit-dot {
+  width:10px; height:10px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.12);
+}
+
+/* дэлгэцны хэмжээ */
+.advice-list { list-style:none; }
+.advice-list li {
+  padding:11px 0;
+  border-bottom:1px solid var(--border);
+  font-size:13px;
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  line-height:1.6;
+  color:var(--text);
+}
+.advice-list li:last-child { border-bottom:none; }
+.advice-icon { color:var(--gold); flex-shrink:0; margin-top:1px; font-size:11px; }
+
+/* AI дүн шинижилгээ */
+#ai-analysis {
+  font-size:14px;
+  line-height:1.85;
+  white-space:pre-line;
+  color:var(--text);
+}
+.ai-loading {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:var(--muted2);
+  font-size:13px;
+}
+.ai-dots span {
+  display:inline-block;
+  width:4px; height:4px;
+  background:var(--gold);
+  border-radius:50%;
+  margin:0 2px;
+  animation:dot-blink 1.2s infinite;
+}
+.ai-dots span:nth-child(2) { animation-delay:.2s; }
+.ai-dots span:nth-child(3) { animation-delay:.4s; }
+@keyframes dot-blink { 0%,80%,100%{opacity:.2;transform:scale(.8)} 40%{opacity:1;transform:scale(1)} }
+
+/* эхлүүлэх  */
+.loading-overlay {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(8,8,8,.94);
+  z-index:9999;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:20px;
+  backdrop-filter:blur(8px);
+}
+.loading-overlay.active { display:flex; }
+.spinner-ring {
+  width:48px; height:48px;
+  border-radius:50%;
+  border:2px solid rgba(200,169,110,.15);
+  border-top-color:var(--gold);
+  animation:spin .9s linear infinite;
+}
+@keyframes spin { to{transform:rotate(360deg)} }
+.loading-title {
+  font-family:'Cormorant Garamond', serif;
+  font-size:22px;
+  font-weight:400;
+  color:var(--cream);
+  letter-spacing:0.05em;
+}
+.loading-sub { font-size:12px; color:var(--muted2); letter-spacing:0.1em; }
+
+/*  Зураас */
+.deco-line {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:16px;
+}
+.deco-line::before, .deco-line::after {
+  content:''; flex:1;
+  height:1px;
+  background:linear-gradient(90deg, transparent, var(--border2));
+}
+.deco-line::after { transform:scaleX(-1); }
+.deco-diamond {
+  width:6px; height:6px;
+  background:var(--gold3);
+  transform:rotate(45deg);
+  flex-shrink:0;
+}
+
+#analysis-canvas { display:none; }
+
+.college-logo-wrap {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.college-logo {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(200,169,110,.4);
+  box-shadow: 0 0 30px rgba(200,169,110,.15), 0 4px 20px rgba(0,0,0,.4);
+  animation: logoReveal .8s ease both;
+}
+@keyframes logoReveal {
+  from { opacity:0; transform:scale(.85) rotate(-5deg); }
+  to   { opacity:1; transform:scale(1) rotate(0deg); }
+}
+.college-name {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--muted2);
+}
+</style>
+</head>
+<body>
+<canvas id="analysis-canvas" width="100" height="100"></canvas>
+
+<div class="loading-overlay" id="loading">
+  <div class="spinner-ring"></div>
+  <div class="loading-title">MEDI MIND</div>
+  <div class="loading-sub" id="loading-text">Уншиж байна...</div>
+</div>
+
+<header>
+  <div class="logo-wrap">
+    <div class="logo">MEDI MIND</div>
+    <span class="logo-sub">ӨНГӨНИЙ МЭРГЭЖИЛТЭН AI</span>
+  </div>
+  <div class="header-ornament"><span>✦</span></div>
+  <div class="header-logos">
+  <div class="college-logo-wrap">
+    <img src="fol.jpg" alt="Дорноговь аймаг дахь Политехник Коллеж" class="college-logo">
+    <div class="college-name">Дорноговь аймаг дахь Политехник Коллеж</div>
+  </div>
+
+  <div class="itmind-logo-wrap">
+    <img src="club it mind_.png" alt="IT Mind Club" class="itmind-logo">
+    <div class="college-name">IT MIND CLUB</div>
+  </div>
+</div>
+</header>
+
+<div class="steps-wrap">
+  <div class="steps">
+    <div class="step active" id="s1">
+      <div class="step-dot"><span>1</span></div>
+      <div class="step-label">Зураг</div>
+    </div>
+    <div class="step-line" id="line1"></div>
+    <div class="step" id="s2">
+      <div class="step-dot"><span>2</span></div>
+      <div class="step-label">Мэдээлэл</div>
+    </div>
+    <div class="step-line" id="line2"></div>
+    <div class="step" id="s3">
+      <div class="step-dot"><span>3</span></div>
+      <div class="step-label">Шинжилгээ</div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- Хэсэг 1 -->
+  <div class="section active" id="sec1">
+    <div class="card">
+      <div class="card-glow"></div>
+      <div class="card-title">Зураг оруулах</div>
+      <div class="card-subtitle">Камераар авах эсвэл галерейгаас сонгоно уу</div>
+      <div class="camera-layout">
+        <div class="video-wrapper">
+          <video id="video" autoplay muted playsinline webkit-playsinline x5-playsinline></video>
+          <img class="captured-img" id="captured-img" alt="">
+          <div class="cam-overlay" id="cam-overlay">
+            <div class="cam-icon-btn" id="start-cam-icon">📷</div>
+            <div class="cam-overlay-text">Камер нээх</div>
+          </div>
+          <div class="gender-detect-overlay" id="gender-detect-overlay">
+            <div class="gdo-dot" id="gdo-dot"></div>
+            <div class="gdo-text" id="gdo-text">Хүйс тодорхойлж байна...</div>
+          </div>
+          <button class="flip-btn" id="flip-btn">🔄</button>
+        </div>
+        <div class="cam-controls">
+          <button class="btn btn-primary" id="open-cam-btn">📷 Камер нээх</button>
+          <button class="btn btn-secondary" id="capture-btn" style="display:none">⏺ Зураг авах</button>
+          <button class="btn btn-outline" id="retake-btn" style="display:none">↩ Дахин авах</button>
+          <div class="divider">эсвэл</div>
+          <div class="upload-zone">
+            <input type="file" id="file-input" accept="image/*">
+            <div class="upload-icon">🖼️</div>
+            <div class="upload-text">Галерейгаас сонгох<br><strong>дарж нээх</strong></div>
+          </div>
+          <div class="error-box" id="error-box"></div>
+          <div id="photo-status"></div>
+          <button class="btn btn-primary" id="next-btn" style="display:none;margin-top:4px;">Үргэлжлүүлэх →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Хэсэг 2 -->
+  <div class="section" id="sec2">
+    <div class="card">
+      <div class="card-glow"></div>
+      <div class="card-title">Биеийн мэдээлэл</div>
+      <div class="card-subtitle">Тохирох хувцасны зөвлөгөө гаргахад ашиглана</div>
+
+      <div class="gender-auto-badge" id="gender-auto-badge">
+        <div class="badge-dot" id="badge-dot"></div>
+        
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Өндөр (cm)</label>
+          <input type="number" id="height" placeholder="170" min="130" max="220" inputmode="numeric">
+        </div>
+        <div class="form-group">
+          <label>Жин (kg)</label>
+          <input type="number" id="weight" placeholder="65" min="30" max="200" inputmode="numeric">
+        </div>
+        <div class="form-group">
+          <label>Нас</label>
+          <input type="number" id="age" placeholder="25" min="10" max="90" inputmode="numeric">
+        </div>
+        <div class="form-group">
+          <label>Хүйс <span class="auto-tag" id="auto-tag">АВТО</span></label>
+          <select id="gender">
+            <option value="">Сонгох...</option>
+            <option value="female">Эмэгтэй</option>
+            <option value="male">Эрэгтэй</option>
+            <option value="nonbinary">Бусад</option>
+          </select>
+        </div>
+        <div class="form-group" style="grid-column:1/-1;">
+          <label>Хэв маяг</label>
+          <select id="style">
+            <option value="">Сонгох...</option>
+            <option value="casual">Өдөр тутмын энгийн</option>
+            <option value="formal">Албан ёсны, оффис</option>
+            <option value="streetwear">Гудамжны, тренди</option>
+            <option value="elegant">Зоримог, гоёмсог</option>
+            <option value="sporty">Спортын, идэвхтэй</option>
+            <option value="bohemian">Чөлөөт, бохем</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:10px;margin-top:24px;">
+        <button class="btn btn-secondary" onclick="showSection(1)" style="width:auto;padding:13px 22px;flex-shrink:0;">← Буцах</button>
+        <button class="btn btn-primary" id="analyze-btn" style="flex:1;">✨ Шинжилгээ хийх</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Хэсэг 3 -->
+  <div class="section" id="sec3">
+    <div class="restart-btn" onclick="restart()">← Дахин эхлэх</div>
+
+    <!-- Зургийг шинэжлэх -->
+    <div class="result-layout">
+      <div class="photo-wrap">
+        <img id="result-photo" src="" alt="">
+        <div class="photo-wrap-label">✦ ТАНЫ ЗУРАГ</div>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:14px;padding:20px;">
+          <div class="card-title" style="font-size:18px;margin-bottom:14px;">Биеийн шинжилгээ</div>
+          <div class="bmi-block">
+            <div style="display:flex;justify-content:space-between;align-items:flex-end;">
+              <div>
+                <div class="bmi-number" id="bmi-display">—</div>
+                <div class="bmi-cat" id="bmi-cat">BMI</div>
+              </div>
+              <div id="body-tags" class="tag-row"></div>
+            </div>
+            <div class="bmi-track">
+              <div class="bmi-fill" id="bmi-fill"></div>
+              <div class="bmi-dot" id="bmi-dot"></div>
+            </div>
+            <div class="bmi-labels">
+              <span>Туранхай</span><span>Хэвийн</span><span>Илүүдэл</span><span>Тарган</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="skin-card">
+          <div class="skin-row">
+            <div class="skin-circle" id="skin-circle"></div>
+            <div>
+              <div class="skin-info-name" id="skin-name"></div>
+              <div class="skin-info-hex" id="skin-hex"></div>
+            </div>
+          </div>
+          <div class="palette-section-title">Тохирох өнгөнүүд</div>
+          <div class="palette-row" id="good-palette"></div>
+          <div class="palette-section-title">Зайлсхийх</div>
+          <div class="palette-row" id="avoid-palette"></div>
+          <div id="season-wrap"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Загвар -->
+    <div class="outfits-card">
+      <div class="card-glow"></div>
+      <div class="outfits-header">
+        <div>
+          <div class="card-title">Таарах хувцасны загварууд</div>
+          <div class="card-subtitle" id="outfit-sub" style="margin-bottom:0;"></div>
+        </div>
+      </div>
+      <div class="deco-line"><div class="deco-diamond"></div></div>
+      <div class="outfit-grid" id="outfit-grid"></div>
+    </div>
+
+    <!-- Хувуасны Зөвөлгөө -->
+    <div class="card">
+      <div class="card-title">Хувцасны зөвлөгөө</div>
+      <ul class="advice-list" id="advice-list"></ul>
+    </div>
+
+    <!-- AI -->
+    <div class="card">
+      <div class="card-title">✦ AI Загварын дүн шинжилгээ</div>
+      <div id="ai-analysis"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+'use strict';
+
+// ───  ────────────────────────────────────────────
+var capturedImageData = null;
+var stream = null;
+var cameraActive = false;
+var currentFacing = 'user';
+var hasMultipleCams = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+var detectedGender = null;
+var genderPending = false;
+
+// Detect multiple cameras
+if (navigator.mediaDevices && navigator.mediaDevices.enumerateDevices) {
+  navigator.mediaDevices.enumerateDevices().then(function(d) {
+    if (d.filter(function(x){ return x.kind==='videoinput'; }).length > 1) hasMultipleCams = true;
+  }).catch(function(){});
+}
+
+// ─── Элемент ─────────────────────────────────────────
+var video       = document.getElementById('video');
+var capturedImg = document.getElementById('captured-img');
+var camOverlay  = document.getElementById('cam-overlay');
+var flipBtn     = document.getElementById('flip-btn');
+var errorBox    = document.getElementById('error-box');
+var photoStatus = document.getElementById('photo-status');
+
+
+var gdOverlay = document.getElementById('gender-detect-overlay');
+var gdDot     = document.getElementById('gdo-dot');
+var gdText    = document.getElementById('gdo-text');
+
+// хүйс сонгох
+var gBadge    = document.getElementById('gender-auto-badge');
+var gBadgeDot = document.getElementById('badge-dot');
+var gBadgeTxt = document.getElementById('badge-text');
+
+// ─── Тусламж ──────────────────────────────────────────
+function showErr(msg) { errorBox.textContent = msg; errorBox.className = 'error-box show'; }
+function clearErr()   { errorBox.className = 'error-box'; }
+function setSt(msg, gold) { photoStatus.textContent = msg; photoStatus.style.color = gold ? 'var(--gold)' : 'var(--muted2)'; }
+
+function errMsg(e) {
+  if (!e) return '⚠ Камер нээж чадсангүй. Зураг байршуулна уу.';
+  var n = e.name || '';
+  if (n==='NotAllowedError'||n==='PermissionDeniedError') return '🔒 Камерын зөвшөөрөл хаалттай. Тохиргоо → Нууцлал → Камер-д зөвшөөрнө үү.';
+  if (n==='NotFoundError'||n==='DevicesNotFoundError') return '📵 Камер олдсонгүй. "Зураг сонгох" ашиглана уу.';
+  if (n==='NotReadableError'||n==='TrackStartError') return '⚠ Камер өөр аппд ашиглагдаж байна. Хааж дахин оролдоно уу.';
+  return '⚠ Камер нээж чадсангүй. Зураг байршуулна уу.';
+}
+
+// ─── Зураг дарах хэмжээ ) ─────
+function resizeImg(dataUrl, maxPx) {
+  return new Promise(function(resolve) {
+    var img = new Image();
+    img.onload = function() {
+      var w = img.naturalWidth || img.width;
+      var h = img.naturalHeight || img.height;
+      if (!w || !h || (w <= maxPx && h <= maxPx)) { resolve(dataUrl); return; }
+      var scale = maxPx / Math.max(w, h);
+      var nw = Math.round(w * scale);
+      var nh = Math.round(h * scale);
+      var c = document.createElement('canvas');
+      c.width = nw; c.height = nh;
+      c.getContext('2d').drawImage(img, 0, 0, nw, nh);
+      resolve(c.toDataURL('image/jpeg', 0.82));
+    };
+    img.onerror = function() { resolve(dataUrl); };
+    img.src = dataUrl;
+  });
+}
+
+// ─── Хүйс тодорхойлно ─────────────────────────────────
+async function detectGender(imgData) {
+  if (genderPending) return;
+  genderPending = true;
+  detectedGender = null;
+
+  // хүйсыг тодорхойлох
+  gdOverlay.classList.add('show');
+  gdDot.className = 'gdo-dot';
+  gdText.className = 'gdo-text';
+  gdText.textContent = 'Хүйс тодорхойлж байна...';
+
+  // Зургаас хүйс тодорхойлох
+  gBadge.classList.add('show');
+  gBadgeDot.className = 'badge-dot';
+  gBadgeTxt.textContent = 'Зургаас хүйс тодорхойлж байна...';
+
+  try {
+    // Утасны камерны хэмжээ 320px
+    var small = await resizeImg(imgData, 320);
+
+    // Verify we got valid base64
+    var b64 = small.split(',')[1];
+    if (!b64 || b64.length < 50) throw new Error('bad-img');
+
+    var mimeM = small.match(/data:(image\/[a-zA-Z]+);/);
+    var mime  = mimeM ? mimeM[1] : 'image/jpeg';
+
+    // зураг аваад унших хугцаа (15s)
+    var controller = new AbortController();
+    var tid = setTimeout(function(){ controller.abort(); }, 15000);
+
+    var res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      signal: controller.signal,
+      headers: {
+        'Content-Type': 'application/json',
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true'
+      },
+      body: JSON.stringify({
+        model: 'claude-haiku-4-5-20251001', // Haiku: faster on mobile
+        max_tokens: 10,
+        messages: [{
+          role: 'user',
+          content: [
+            { type: 'image', source: { type: 'base64', media_type: mime, data: b64 } },
+            { type: 'text', text: 'One word only: is the person male or female? Reply: male OR female OR unknown' }
+          ]
+        }]
+      })
+    });
+
+    clearTimeout(tid);
+
+    if (!res.ok) {
+      var body = '';
+      try { body = await res.text(); } catch(e2) {}
+      console.warn('Gender API error', res.status, body);
+      throw new Error('api-' + res.status);
+    }
+
+    var data = await res.json();
+    var ans = ((data.content && data.content[0] && data.content[0].text) || '').trim().toLowerCase();
+    console.log('Gender detected:', ans);
+
+    if (ans.includes('female')) {
+      detectedGender = 'female';
+      document.getElementById('gender').value = 'female';
+      document.getElementById('auto-tag').style.display = 'inline';
+      setGenderUI('ok', '✓ Эмэгтэй гэж тодорхойллоо', '✓ Эмэгтэй (өөрчлөх боломжтой)');
+    } else if (ans.includes('male')) {
+      detectedGender = 'male';
+      document.getElementById('gender').value = 'male';
+      document.getElementById('auto-tag').style.display = 'inline';
+      setGenderUI('ok', '✓ Эрэгтэй гэж тодорхойллоо', '✓ Эрэгтэй (өөрчлөх боломжтой)');
+    } else {
+      setGenderUI('err', '⚠ Тодорхойлж чадсангүй', '⚠ Өөрөө сонгоно уу');
+    }
+  } catch(e) {
+    console.error('Gender detect failed:', e);
+    var isAbort = e && (e.name === 'AbortError' || (e.message && e.message.includes('abort')));
+    var msg = isAbort ? '⚠ Хугацаа дууслаа — өөрөө сонгоно уу' : '⚠ Холболт алдаа — өөрөө сонгоно уу';
+    setGenderUI('err', '⚠ Тодорхойлж чадсангүй', msg);
+  }
+
+  genderPending = false;
+}
+
+function setGenderUI(state, videoMsg, badgeMsg) {
+  // Video overlay
+  gdDot.className = 'gdo-dot' + (state === 'ok' ? ' ok' : state === 'err' ? ' err' : '');
+  gdText.className = 'gdo-text' + (state === 'ok' ? ' ok' : state === 'err' ? ' err' : '');
+  gdText.textContent = videoMsg;
+  // Badge
+  gBadgeDot.className = 'badge-dot' + (state === 'ok' ? ' done' : '');
+  gBadgeTxt.textContent = badgeMsg;
+}
+
+function resetGenderUI() {
+  gdOverlay.classList.remove('show');
+  gBadge.classList.remove('show');
+  document.getElementById('gender').value = '';
+  document.getElementById('auto-tag').style.display = 'none';
+  detectedGender = null;
+  genderPending = false;
+}
+
+// ─── Камер ───────────────────────────────────────────
+function captureFrame() {
+  return new Promise(function(resolve, reject) {
+    if (!stream) { reject(new Error('no-stream')); return; }
+    function doCapture() {
+      var vw = video.videoWidth, vh = video.videoHeight;
+      if (!vw || !vh) { setTimeout(doCapture, 80); return; }
+      var c = document.createElement('canvas');
+      c.width = vw; c.height = vh;
+      c.getContext('2d').drawImage(video, 0, 0, vw, vh);
+      resolve(c.toDataURL('image/jpeg', 0.88));
+    }
+    if (video.readyState >= 2) { doCapture(); }
+    else { video.addEventListener('canplay', function fn(){ video.removeEventListener('canplay', fn); doCapture(); }); }
+  });
+}
+
+async function startCamera(facing) {
+  clearErr();
+  if (stream) { stream.getTracks().forEach(function(t){ t.stop(); }); stream = null; }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    showErr('⚠ Энэ хөтөч камерыг дэмждэггүй. Chrome эсвэл Safari ашиглана уу.'); return;
+  }
+  currentFacing = facing || 'user';
+  var tryList = [
+    { video: { facingMode: { exact: currentFacing }, width:{ideal:1280}, height:{ideal:720} }, audio:false },
+    { video: { facingMode: currentFacing }, audio:false },
+    { video: true, audio:false }
+  ];
+  var got = null;
+  for (var i=0;i<tryList.length;i++) {
+    try { got = await navigator.mediaDevices.getUserMedia(tryList[i]); break; }
+    catch(e) {
+      if (i===tryList.length-1) { showErr(errMsg(e)); return; }
+      if (!['OverconstrainedError','ConstraintNotSatisfiedError','NotFoundError','DevicesNotFoundError'].includes(e.name)) { showErr(errMsg(e)); return; }
+    }
+  }
+  stream = got;
+  video.srcObject = stream;
+  video.setAttribute('playsinline',''); video.setAttribute('webkit-playsinline','');
+  currentFacing === 'user' ? video.classList.remove('no-mirror') : video.classList.add('no-mirror');
+  try { await video.play(); } catch(e){}
+  video.style.display = 'block';
+  capturedImg.style.display = 'none';
+  camOverlay.classList.add('hidden');
+  document.getElementById('open-cam-btn').style.display = 'none';
+  document.getElementById('capture-btn').style.display = 'block';
+  if (hasMultipleCams) flipBtn.classList.add('visible');
+  cameraActive = true;
+}
+
+document.getElementById('open-cam-btn').onclick = function(){ startCamera('user'); };
+document.getElementById('start-cam-icon').onclick = function(){ startCamera('user'); };
+
+flipBtn.onclick = async function() {
+  if (!cameraActive) return;
+  flipBtn.classList.add('spinning');
+  setTimeout(function(){ flipBtn.classList.remove('spinning'); }, 380);
+  await startCamera(currentFacing === 'user' ? 'environment' : 'user');
+};
+
+document.getElementById('capture-btn').onclick = async function() {
+  if (!stream) return;
+  var btn = this;
+  btn.disabled = true; btn.textContent = '⏳ Авч байна...';
+  try {
+    var dataUrl = await captureFrame();
+    setPhoto(dataUrl, currentFacing === 'user');
+    if (stream) { stream.getTracks().forEach(function(t){ t.stop(); }); stream = null; }
+    cameraActive = false;
+    document.getElementById('capture-btn').style.display = 'none';
+    document.getElementById('retake-btn').style.display = 'block';
+    document.getElementById('next-btn').style.display = 'block';
+    flipBtn.classList.remove('visible');
+    setSt('✓ Зураг амжилттай авлаа', true);
+    resetGenderUI();
+    detectGender(capturedImageData);
+  } catch(e) { showErr('⚠ Зураг авч чадсангүй. Дахин оролдоно уу.'); }
+  btn.disabled = false; btn.textContent = '⏺ Зураг авах';
+};
+
+document.getElementById('retake-btn').onclick = function() {
+  capturedImg.style.display = 'none';
+  capturedImg.style.transform = capturedImg.style.webkitTransform = '';
+  capturedImageData = null;
+  resetGenderUI();
+  document.getElementById('retake-btn').style.display = 'none';
+  document.getElementById('next-btn').style.display = 'none';
+  document.getElementById('open-cam-btn').style.display = 'block';
+  camOverlay.classList.remove('hidden');
+  video.style.display = 'block';
+  flipBtn.classList.remove('visible');
+  setSt('', false); clearErr();
+};
+
+function setPhoto(dataUrl, mirrorDisplay) {
+  capturedImageData = dataUrl;
+  capturedImg.src = dataUrl;
+  capturedImg.style.transform = mirrorDisplay ? 'scaleX(-1)' : 'none';
+  capturedImg.style.webkitTransform = mirrorDisplay ? 'scaleX(-1)' : 'none';
+  capturedImg.style.display = 'block';
+  video.style.display = 'none';
+  camOverlay.classList.add('hidden');
+}
+
+document.getElementById('file-input').onchange = function(e) {
+  var file = e.target.files && e.target.files[0];
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function(ev) {
+    if (stream) { stream.getTracks().forEach(function(t){ t.stop(); }); stream = null; }
+    cameraActive = false;
+    setPhoto(ev.target.result, false);
+    document.getElementById('open-cam-btn').style.display = 'none';
+    document.getElementById('capture-btn').style.display = 'none';
+    document.getElementById('retake-btn').style.display = 'block';
+    document.getElementById('next-btn').style.display = 'block';
+    flipBtn.classList.remove('visible');
+    clearErr();
+    setSt('✓ Зураг амжилттай оруулав', true);
+    resetGenderUI();
+    detectGender(capturedImageData);
+  };
+  reader.readAsDataURL(file);
+};
+
+document.getElementById('next-btn').onclick = function(){ showSection(2); };
+
+// ─── Хэсэг nav ──────────────────────────────────────
+function showSection(n) {
+  document.querySelectorAll('.section').forEach(function(s){ s.classList.remove('active'); });
+  document.getElementById('sec'+n).classList.add('active');
+  document.querySelectorAll('.step').forEach(function(s,i){
+    s.classList.remove('active','done');
+    if (i+1 < n) s.classList.add('done');
+    if (i+1 === n) s.classList.add('active');
+  });
+  document.getElementById('line1').classList.toggle('done', n >= 2);
+  document.getElementById('line2').classList.toggle('done', n >= 3);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ─── арьс ─────────────────────────────────────────────
+function analyzeSkinTone(src) {
+  return new Promise(function(resolve) {
+    var canvas = document.getElementById('analysis-canvas');
+    var ctx = canvas.getContext('2d');
+    var img = new Image();
+    img.onload = function() {
+      canvas.width=100; canvas.height=100;
+      ctx.drawImage(img,0,0,100,100);
+      var d = ctx.getImageData(25,5,50,45).data;
+      var r=0,g=0,b=0,n=0;
+      for(var i=0;i<d.length;i+=4){
+        if(d[i]>60&&d[i+1]>40&&d[i+2]>20&&d[i]>d[i+2]){r+=d[i];g+=d[i+1];b+=d[i+2];n++;}
+      }
+      if(!n){for(var j=0;j<d.length;j+=4){r+=d[j];g+=d[j+1];b+=d[j+2];n++;}}
+      r=Math.round(r/n); g=Math.round(g/n); b=Math.round(b/n);
+      var hex='#'+[r,g,b].map(function(v){return v.toString(16).padStart(2,'0');}).join('');
+      resolve({hex:hex, tone:classifySkin(r,g,b)});
+    };
+    img.onerror=function(){resolve({hex:'#c8956c',tone:skinData('medium')});};
+    img.crossOrigin='anonymous';
+    img.src=src;
+  });
+}
+
+function classifySkin(r,g,b){
+  var L=0.299*r+0.587*g+0.114*b;
+  if(L>200) return skinData('fair');
+  if(L>170) return skinData('light');
+  if(L>130) return skinData('medium');
+  if(L>100) return skinData('tan');
+  if(L>70)  return skinData('deep');
+  return skinData('dark');
+}
+
+function skinData(t){
+  var d={
+    fair:  {name:'Цайвар арьс',season:'Хавар / Зун',sc:'#e8c97a',good:['#2d6a4f','#1e3a5f','#8b0000','#4a4a8a','#2c3e50','#6d4c41'],gn:['Ногоон','Цэнхэр','Бор','Нил','Хар','Хүрэн'],avoid:['#ff7f00','#ffff00'],an:['Улбар шар','Шар']},
+    light: {name:'Зөөлөн арьс',season:'Хавар',sc:'#f4a261',good:['#8fbc8f','#6495ed','#dda0dd','#bc8f8f','#20b2aa','#9acd32'],gn:['Ногоон','Цэнхэр','Нил ягаан','Ягаан','Цайвар цэнхэр','Шар-н'],avoid:['#ff4500','#ff8c00'],an:['Хурц у.','Улбар шар']},
+    medium:{name:'Дундаж арьс',season:'Намар',sc:'#e76f51',good:['#cc5500','#8b4513','#2e8b57','#4169e1','#9b2335','#556b2f'],gn:['Хүрэн','Цайвар бор','Ногоон','Хар хүрэн','Бор','Бараан өнгө'],avoid:['#e6e6fa','#f0f0f0'],an:['Бараан хөх.','Саарал']},
+    tan:   {name:'Бор арьс',season:'Намар',sc:'#d4a853',good:['#ff6347','#ffd700','#228b22','#00ced1','#ff1493','#8b0000'],gn:[' УлбарШар ','Алтлаг шар ','Ногоон','Нил ягаан','Ягаан','Бор'],avoid:['#f5deb3','#ffe4c4'],an:['Шаргалдуу','Цайвар']},
+    deep:  {name:'Гүн арьс',season:'Өвөл',sc:'#7b2d8b',good:['#ff0000','#ffd700','#00e676','#0000ff','#ff69b4','#ffffff'],gn:['Улаан','Алтлаг шар','Ногоон','Цэнхэр','Улаан','Цагаан'],avoid:['#c0c0c0','#808080'],an:['Мөнгөлөг саарал','Саарал']},
+    dark:  {name:'Тунгалаг арьс',season:'Өвөл',sc:'#2d2d2d',good:['#ff0000','#ffffff','#ffd700','#ff1493','#00bfff','#ff4500'],gn:['Улаан','Цагаан','Алтлаг шар','Ягаан','Гүн цэнхэр','Улбар шар'],avoid:['#8b8b7a','#696969'],an:['Бараан саарал','Тод өнгө']},
+  };
+  return d[t]||d.medium;
+}
+
+// ─── биеийн жинг тодорхойлох ──────────────────────────────────────────────
+function calcBMI(h,w){
+  var v = w/Math.pow(h/100,2);
+  var cat,color;
+  if(v<18.5){cat='Туранхай';color='var(--green)';}
+  else if(v<25){cat='Хэвийн жин';color='var(--gold)';}
+  else if(v<30){cat='Илүүдэл жинтэй';color='var(--accent)';}
+  else{cat='Таргалалт';color='var(--red)';}
+  return{value:v.toFixed(1),category:cat,color:color};
+}
+
+// ─── Зөвөлгөө ──────────────────────────────────────────
+function getOutfits(gender, style) {
+  var g = gender||'female', s = style||'casual';
+  var all = {
+    female:{
+      casual:[
+        {name:'нэг өнгийн эсвэл энгийн загвартай, гоёл чимэглэл багатай цамц. + Жинс',emoji:'👖',desc:'Өдөр тутмын энгийн загвар',tip:'💡 Том өмсгөлтэй цамцыг өмдны бэлхүүсний хэсэг бага зэрэг хийж хавчуулж өмснөөр хувцаслалтыг чинь илүү цэгцтэй харагдуулна',colors:['#fff','#1e3a5f','#c9a84c'],bg:'linear-gradient(135deg,#ffffff15,#1e3a5f15)'},
+        {name:'Богино топ + Өргөн өмд',emoji:'🩱',desc:'Орчин үеийн загварлаг хэв маяг',tip:'💡 Богино топ өргөн өмд өмссөнөөр биеийн харьцаа тэнцвэртэй харагдана',colors:['#e76f51','#2d2d2d','#fff'],bg:'linear-gradient(135deg,#e76f5115,#2d2d2d15)'},
+        {name:'Ноосон эсвэл сүлжмэл материалтай цамц + Богино юбка',emoji:'🧶',desc:'энгийн мөртлөө загварлаг харагдуулна',tip:'💡 Богино түрийтэй гутал',colors:['#c9a84c','#8b4513','#1e1e1e'],bg:'linear-gradient(135deg,#c9a84c15,#8b451315)'},
+        {name:'Пальто + биед бариу өмд',emoji:'🧥',desc:'намрын улиралд тохирсон, энгийн мөртлөө дэгжин төрх бүрдэнэ.',tip:'💡 Нэмэлтээр бүс хэрэглэж болно – бэлхүүсийг тодруулж, хувцаслалтын хэлбэрийг илүү цэгцтэй болгоно',colors:['#d4a853','#2c3e50','#f5deb3'],bg:'linear-gradient(135deg,#d4a85315,#2c3e5015)'},
+        {name:'Сул подволк + Биед эвтэй шорт',emoji:'🏃‍♀️',desc:'уян, хөнгөн, чийг шингээх чадвартай материал',tip:'💡 Ижил өнгөтэй байвал загварлаг, эмх цэгцтэй харагдана',colors:['#4a4a8a','#fff','#c9a84c'],bg:'linear-gradient(135deg,#4a4a8a15,#c9a84c15)'},
+        {name:'Нимгэн даавуун материалтай цамц + Шорт',emoji:'🌸',desc:'Өдөр тутамын хөнгөн, энгийн загвар',tip:'💡  Байгалийн гаралтай, арьсанд ээлтэй, агаар нэвтрүүлэх чадвартай материалтай байвал илүү сайн',colors:['#f5deb3','#2e8b57','#c9a84c'],bg:'linear-gradient(135deg,#f5deb315,#2e8b5715)'},
+      ],
+      formal:[
+        {name:'нэхмэл, дулаахан цамц + өвдгөнд хүрэх сүлжмэл юбка + туфль',emoji:'👗',desc:'Оффисийн классик - цэвэрхэн, дэгжин, хэт чимэглэлгүй, ажил хэрэгч харагдуулах зориулалттай.',tip:'💡Намар, өвлийн дулаан, тав тухтай стиль бүрддэг',colors:['#2c3e50','#c9a84c','#fff'],bg:'linear-gradient(135deg,#2c3e5015,#c9a84c15)'},
+        {name:'Саарал өмд + хөх цамц',emoji:'🤵‍♀️',desc:'албан ёсны, цэгцтэй, өөртөө илгэлтэй харагдуулна',tip:'💡 Костюмын жакеттай хослуулж болно',colors:['#1e1e1e','#f5f5dc','#c9a84c'],bg:'linear-gradient(135deg,#1e1e1e15,#f5f5dc15)'},
+        {name:'Шулуун юбка + Сул цамц',emoji:'💼',desc:'мэргэжлийн, цэгцтэй, илүү зоримог, урт хөлтэй, дэгжин харагдуулна',tip:'💡 Нэмэлтээр өндөр өсгийтэй гутал нэмж болно',colors:['#8b0000','#fff','#2d2d2d'],bg:'linear-gradient(135deg,#8b000015,#ffffff15)'},
+        {name:'Өргөн өмд + Жакет',emoji:'🏛️',desc:'Орчин мэргэжлийн, зохион байгуулалттай, дэгжин, тансаг мэдрэмжтэй төрхийг бий болгодог ',tip:'💡 ,  Тухайн хослол илүү дэгжин харагдуулдана',colors:['#2d6a4f','#f5deb3','#2c3e50'],bg:'linear-gradient(135deg,#2d6a4f15,#f5deb315)'},
+        {name:'Ижил өнгийн хослол',emoji:'🖤',desc:'Энгийн, дэгжин бөгөөд өнгөний ялгаа бага тул нүдэнд төвөггүй, эмх цэгцтэй харагддаг',tip:'💡 инималист, загварлаг, цэгцтэй нэг өнгийн загварыг бүтээдэг',colors:['#1e1e1e','#444','#777'],bg:'linear-gradient(135deg,#1e1e1e15,#44444415)'},
+        {name:'Нимгэн, гөлгөр, торгон даавуун цамц, + Сул өмд',emoji:'✨',desc:'Хувцаслалтанд тансаг байдал болон, хэт тод биш харагдуулдаг. 🌟',tip:'💡 Хэт олон гоёл чимэглэл хэрэглэхгүй байх',colors:['#dda0dd','#2c3e50','#c9a84c'],bg:'linear-gradient(135deg,#dda0dd15,#2c3e5015)'},
+      ],
+      streetwear:[
+        {name:'Том хийцтэй хөнжилт + Нягт өмд',emoji:'🧢',desc:'Гудамжны загварын хослол',tip:'💡 Зузаан улттай гутал нэм',colors:['#2d2d2d','#c9a84c','#fff'],bg:'linear-gradient(135deg,#2d2d2d15,#c9a84c15)'},
+        {name:'Олон халаастай өмд + Топ',emoji:'🎒',desc:'Практик загварын хувцас',tip:'💡 Халтнуудыг ашиглаарай',colors:['#556b2f','#c8a87a','#2d2d2d'],bg:'linear-gradient(135deg,#556b2f15,#c8a87a15)'},
+        {name:'Арьсан жакет + Жинс',emoji:'🏍️',desc:'Зориг, тренди дүрс',tip:'💡 Элэгдүүлсэн жинстэй хослуул',colors:['#1e1e1e','#8b4513','#c9a84c'],bg:'linear-gradient(135deg,#1e1e1e15,#8b451315)'},
+        {name:'Өнгийн блок хослол',emoji:'🎨',desc:'Тод өнгийн зоримог хослол',tip:'💡 Эсрэг өнгөнүүдийг хослуул',colors:['#ff6347','#4169e1','#ffd700'],bg:'linear-gradient(135deg,#ff634715,#4169e115)'},
+        {name:'Зурагтай цамц + Шорт',emoji:'🎸',desc:'Хөнгөн тав тухтай дүрс',tip:'💡 Онцлог зурагтай цамцыг тавтай өмс',colors:['#fff','#2d2d2d','#e76f51'],bg:'linear-gradient(135deg,#ffffff15,#2d2d2d15)'},
+        {name:'Сатины өмд + Богино жакет',emoji:'💫',desc:'2000-аад оны буцах тренд',tip:'💡 Гялалзсан чимэглэл нэм',colors:['#c9a84c','#2d2d2d','#dda0dd'],bg:'linear-gradient(135deg,#c9a84c15,#dda0dd15)'},
+      ],
+      elegant:[
+        {name:'Урт платье',emoji:'👑',desc:'Хааны зэрэглэлийн гоёмсог',tip:'💡 Чимэглэлийг хэт нэмэхгүй байлга',colors:['#8b0000','#c9a84c','#1e1e1e'],bg:'linear-gradient(135deg,#8b000015,#c9a84c15)'},
+        {name:'Баярын платье',emoji:'🥂',desc:'Баяр ёслолын гоё дүрс',tip:'💡 Нүдний татах ээмэг нэм',colors:['#1e3a5f','#c9a84c','#fff'],bg:'linear-gradient(135deg,#1e3a5f15,#c9a84c15)'},
+        {name:'Торгон хослол',emoji:'🌙',desc:'Зөөлөн, гялалзсан',tip:'💡 Арьсны өнгийн гутал хөлийг уртасгана',colors:['#dda0dd','#2d2d2d','#c9a84c'],bg:'linear-gradient(135deg,#dda0dd15,#2d2d2d15)'},
+        {name:'Мөр нээлттэй загвар',emoji:'💎',desc:'Мөр гарган гоёмсог',tip:'💡 Үсийг дээш зааль — үзэмж нэмнэ',colors:['#2c3e50','#c9a84c','#fff'],bg:'linear-gradient(135deg,#2c3e5015,#c9a84c15)'},
+        {name:'Хар хослол',emoji:'🖤',desc:'Хамгийн найдвартай гоёмсог',tip:'💡 Сувдан эсвэл алтан чимэглэл нэм',colors:['#1e1e1e','#4a4a8a','#c9a84c'],bg:'linear-gradient(135deg,#1e1e1e15,#4a4a8a15)'},
+        {name:'Хурц улаан платье',emoji:'🌹',desc:'Нүдний татах хамгийн тод',tip:'💡 Чимэглэлийг хамгийн бага байлга',colors:['#8b0000','#2d2d2d','#fff'],bg:'linear-gradient(135deg,#8b000015,#2d2d2d15)'},
+      ],
+      sporty:[
+        {name:'Спортын бүрэн хослол',emoji:'🏋️‍♀️',desc:'Идэвхтэй тав тухтай',tip:'💡 Нэмэлт дулаалах давхарга бэлд',colors:['#4a4a8a','#c9a84c','#fff'],bg:'linear-gradient(135deg,#4a4a8a15,#c9a84c15)'},
+        {name:'Йогын хувцас',emoji:'🧘‍♀️',desc:'Йога, фитнесийн хувцас',tip:'💡 Өндөр бэлхүүстэй хувцас хамгийн гоё',colors:['#2d2d2d','#e76f51','#fff'],bg:'linear-gradient(135deg,#2d2d2d15,#e76f5115)'},
+        {name:'Гүйлтийн хослол',emoji:'🏃‍♀️',desc:'Гүйлтийн тохиромжтой',tip:'💡 Харанхуйд гэрэл тусгадаг хувцас аюулгүй',colors:['#ff6347','#2d2d2d','#fff'],bg:'linear-gradient(135deg,#ff634715,#2d2d2d15)'},
+        {name:'Майк + Спортын шорт',emoji:'⚡',desc:'Зуны спортын',tip:'💡 Нарнаас хамгаалдаг материал сонго',colors:['#20b2aa','#f5deb3','#2d2d2d'],bg:'linear-gradient(135deg,#20b2aa15,#f5deb315)'},
+        {name:'Салхинаас хамгаалах + Жинс',emoji:'🌬️',desc:'Спортын энгийн хослол',tip:'💡 Нурандиа уут нэм',colors:['#4169e1','#2d2d2d','#c9a84c'],bg:'linear-gradient(135deg,#4169e115,#2d2d2d15)'},
+        {name:'Спортын хослол',emoji:'🎯',desc:'Чийгийг шингээдэг материал',tip:'💡 Хөлсийг хурдан хатаадаг хувцас тав тухтай',colors:['#1e1e1e','#c9a84c','#4a4a8a'],bg:'linear-gradient(135deg,#1e1e1e15,#c9a84c15)'},
+      ],
+      bohemian:[
+        {name:'Урт хийсэн юбка',emoji:'🌺',desc:'Бохемийн сонгодог дүрс',tip:'💡 Олон давхарга чимэглэл нэм',colors:['#cc5500','#f5deb3','#2e8b57'],bg:'linear-gradient(135deg,#cc550015,#f5deb315)'},
+        {name:'Угалзтай хувцас',emoji:'🌿',desc:'Байгалийн гаралтай материал',tip:'💡 Маалинга эсвэл хөвөн материал сонго',colors:['#8b4513','#9acd32','#d4a853'],bg:'linear-gradient(135deg,#8b451315,#9acd3215)'},
+        {name:'Урт задгай платье',emoji:'🌙',desc:'Чөлөөт, урссан загвар',tip:'💡 Жижиг өсгийтэй сандал нэм',colors:['#dda0dd','#2d6a4f','#f5deb3'],bg:'linear-gradient(135deg,#dda0dd15,#2d6a4f15)'},
+        {name:'Жакет + Нягт өмд',emoji:'🍂',desc:'Намрын бохем дүрс',tip:'💡 Ирмэгийн чимэглэлтэй сонго',colors:['#cc5500','#8b4513','#f5deb3'],bg:'linear-gradient(135deg,#cc550015,#8b451315)'},
+        {name:'Мөр нээлттэй блуз',emoji:'🌸',desc:'Романтик, зөөлөн дүрс',tip:'💡 Байгалийн өнгө сонго',colors:['#f5deb3','#2e8b57','#cc5500'],bg:'linear-gradient(135deg,#f5deb315,#2e8b5715)'},
+        {name:'Ургамалтай платье + Бүс',emoji:'🦋',desc:'Урт тайвшир загвар',tip:'💡 Модон эсвэл металл бүс нэм',colors:['#9acd32','#cc5500','#2d6a4f'],bg:'linear-gradient(135deg,#9acd3215,#cc550015)'},
+      ],
+    },
+    male:{
+      casual:[
+        {name:'Цагаан цамц + Хар өмд',emoji:'👕',desc:'Алдаагүй классик хослол',tip:'💡 Биедээ тохирсон загвар хамгийн гоё',colors:['#fff','#2d2d2d','#c9a84c'],bg:'linear-gradient(135deg,#ffffff15,#2d2d2d15)'},
+        {name:'Поло цамц + Хөвөн өмд',emoji:'🏌️',desc:'Хагас ёслолын дүрс',tip:'💡 Цамцны ирмэгийг өмдөндөө хавчуул',colors:['#2d6a4f','#f5deb3','#2d2d2d'],bg:'linear-gradient(135deg,#2d6a4f15,#f5deb315)'},
+        {name:'Зузаан цамц + Олон халаастай өмд',emoji:'🧢',desc:'Тав тухтай трендийн',tip:'💡 Зузаан улттай гутал нэм',colors:['#4a4a8a','#2d2d2d','#c9a84c'],bg:'linear-gradient(135deg,#4a4a8a15,#2d2d2d15)'},
+        {name:'Жинс + Давхар нэхмэл',emoji:'🧣',desc:'Улирлын тохиромжтой',tip:'💡 Дотуур болон гадуур давхаргын урт зохицуул',colors:['#1e3a5f','#c9a84c','#fff'],bg:'linear-gradient(135deg,#1e3a5f15,#c9a84c15)'},
+        {name:'Тод өнгийн цамц + Хар',emoji:'🎨',desc:'Өнгийн зоримог сонголт',tip:'💡 Чимэглэлийг саармаг байлга',colors:['#9b2335','#2d2d2d','#f5deb3'],bg:'linear-gradient(135deg,#9b233515,#2d2d2d15)'},
+        {name:'Спортын бүрэн хослол',emoji:'🏃',desc:'Спортын энгийн хослол',tip:'💡 Цэвэр, угаасан гутал нэм',colors:['#2d2d2d','#c9a84c','#fff'],bg:'linear-gradient(135deg,#2d2d2d15,#c9a84c15)'},
+      ],
+      formal:[
+        {name:'Хар костюм',emoji:'🤵',desc:'Ямар ч тохиолдолд тохирно',tip:'💡 Цагаан цамц + нил ягаан зангиа',colors:['#1e1e1e','#fff','#1e3a5f'],bg:'linear-gradient(135deg,#1e1e1e15,#1e3a5f15)'},
+        {name:'Хар цэнхэр костюм',emoji:'💼',desc:'Мэргэжлийн хамгийн гоё',tip:'💡 Оксфорд загварын гутал нэм',colors:['#1e3a5f','#c9a84c','#fff'],bg:'linear-gradient(135deg,#1e3a5f15,#c9a84c15)'},
+        {name:'Саарал костюм',emoji:'🏛️',desc:'Оффисийн классик',tip:'💡 Цэнхэр эсвэл тод зангиатай хослуул',colors:['#696969','#fff','#1e3a5f'],bg:'linear-gradient(135deg,#69696915,#1e3a5f15)'},
+        {name:'Пальто + Костюм',emoji:'🎩',desc:'Гаднаа нэмэлт хувцас',tip:'💡 Тэмээн шаргал пальто хамгийн олон хослолд орно',colors:['#d4a853','#2c3e50','#fff'],bg:'linear-gradient(135deg,#d4a85315,#2c3e5015)'},
+        {name:'Хагас ёслолын жакет',emoji:'🧥',desc:'Хагас ёслолын тохиромжтой',tip:'💡 Хөвөн өмд эсвэл хар өмдтэй хослуул',colors:['#2d6a4f','#f5deb3','#1e1e1e'],bg:'linear-gradient(135deg,#2d6a4f15,#f5deb315)'},
+        {name:'Нэг өнгийн хослол',emoji:'⚫',desc:'Орчин үеийн элегант',tip:'💡 Ижил өнгийн гэрэл ба харанхуй хувилбар хослуул',colors:['#1e1e1e','#444','#777'],bg:'linear-gradient(135deg,#1e1e1e15,#44444415)'},
+      ],
+      streetwear:[
+        {name:'Зурагтай хөнжилт + Олон халтай өмд',emoji:'🎒',desc:'Гудамжны загварын хослол',tip:'💡 Зузаан улттай гутал нэм',colors:['#2d2d2d','#c9a84c','#fff'],bg:'linear-gradient(135deg,#2d2d2d15,#c9a84c15)'},
+        {name:'Арьсан жакет + Цагаан цамц',emoji:'🏍️',desc:'Хатуу ширүүн дүрс',tip:'💡 Элэгдүүлсэн жинстэй хослуул',colors:['#1e1e1e','#fff','#8b4513'],bg:'linear-gradient(135deg,#1e1e1e15,#8b451315)'},
+        {name:'Том дүрстэй цамц + Гутал',emoji:'👟',desc:'Гудамжны тренд дүрс',tip:'💡 Цамцыг хагас хавчуулж болно',colors:['#fff','#2d2d2d','#ff6347'],bg:'linear-gradient(135deg,#ffffff15,#ff634715)'},
+        {name:'Хийслэг жакет + Спортын өмд',emoji:'🚀',desc:'90-ээд оны буцах тренд',tip:'💡 Тод өнгийн хослол хийх',colors:['#4169e1','#2d2d2d','#c9a84c'],bg:'linear-gradient(135deg,#4169e115,#2d2d2d15)'},
+        {name:'Нэг өнгийн хослол',emoji:'💜',desc:'Ижил өнгийн тайвшир дүрс',tip:'💡 Ижил өнгийн дэд дэлгэмж',colors:['#9b2335','#4a4a8a','#2d2d2d'],bg:'linear-gradient(135deg,#4a4a8a15,#2d2d2d15)'},
+        {name:'Салхинаас хамгаалах + Шорт',emoji:'🌬️',desc:'Гадаа идэвхтэй дүрс',tip:'💡 Хагас зипийн нэхмэл нэм',colors:['#2e8b57','#2d2d2d','#c9a84c'],bg:'linear-gradient(135deg,#2e8b5715,#2d2d2d15)'},
+      ],
+      elegant:[
+        {name:'Хар тюксидо',emoji:'🥂',desc:'Ёслолын хамгийн оргил',tip:'💡 Халдан зангиа нэм',colors:['#1e1e1e','#fff','#c9a84c'],bg:'linear-gradient(135deg,#1e1e1e15,#c9a84c15)'},
+        {name:'Хилэн костюмын жакет',emoji:'👑',desc:'Тансаг гялалзсан дүрс',tip:'💡 Хар эсвэл нил ягаан хилэн',colors:['#4a4a8a','#c9a84c','#fff'],bg:'linear-gradient(135deg,#4a4a8a15,#c9a84c15)'},
+        {name:'Давхар эгнээтэй костюм',emoji:'💎',desc:'Европийн элегант загвар',tip:'💡 Хэрчмэлийн өнгийн алчуур нэм',colors:['#2c3e50','#f5deb3','#c9a84c'],bg:'linear-gradient(135deg,#2c3e5015,#c9a84c15)'},
+        {name:'Шоколад хүрэн костюм',emoji:'☕',desc:'Дулаан гоёмсог сонголт',tip:'💡 Тэмээн шаргал чимэглэл нэм',colors:['#6d4c41','#d4a853','#fff'],bg:'linear-gradient(135deg,#6d4c4115,#d4a85315)'},
+        {name:'Цагаан костюм',emoji:'🌟',desc:'Зуны ёслолын гайхалтай',tip:'💡 Хар эсвэл тод зангиатай хослуул',colors:['#fff','#2d2d2d','#c9a84c'],bg:'linear-gradient(135deg,#ffffff15,#c9a84c15)'},
+        {name:'Цэнхэр ноолуур нэхмэл',emoji:'🔷',desc:'Ноолуурын тансаглал',tip:'💡 Ноолуур дулаан, зөөлөн, урт наслана',colors:['#1e3a5f','#c9a84c','#f5deb3'],bg:'linear-gradient(135deg,#1e3a5f15,#c9a84c15)'},
+      ],
+      sporty:[
+        {name:'Биеийн дасгалын хувцас',emoji:'🏋️',desc:'Дасгалын хувцасны хослол',tip:'💡 Хөлс хурдан хатаадаг материал сонго',colors:['#2d2d2d','#c9a84c','#fff'],bg:'linear-gradient(135deg,#2d2d2d15,#c9a84c15)'},
+        {name:'Гүйлтийн хувцас',emoji:'🏃',desc:'Гүйлтийн хамгийн тохиромжтой',tip:'💡 Харанхуйд гэрэл тусгадаг хэсэг аюулгүй',colors:['#ff6347','#2d2d2d','#fff'],bg:'linear-gradient(135deg,#ff634715,#2d2d2d15)'},
+        {name:'Сагсан бөмбөгийн хувцас',emoji:'🏀',desc:'Тав тухтай спортын',tip:'💡 Дотуур нягт хувцас нэм',colors:['#4169e1','#2d2d2d','#fff'],bg:'linear-gradient(135deg,#4169e115,#2d2d2d15)'},
+        {name:'Хөлбөмбөгийн хувцас',emoji:'⚽',desc:'Уян хатан, хурдан',tip:'💡 Агаар нэвтрүүлэх материал сонго',colors:['#2e8b57','#fff','#2d2d2d'],bg:'linear-gradient(135deg,#2e8b5715,#ffffff15)'},
+        {name:'Уулын хувцас',emoji:'🏔️',desc:'Уулын авирах хувцас',tip:'💡 Гурван давхарга: дотуур, дунд, гадна',colors:['#556b2f','#d4a853','#2d2d2d'],bg:'linear-gradient(135deg,#556b2f15,#d4a85315)'},
+        {name:'Усны спортын хувцас',emoji:'🏊',desc:'Усны спортын',tip:'💡 Хурдан хатдаг материал сонго',colors:['#4169e1','#20b2aa','#fff'],bg:'linear-gradient(135deg,#4169e115,#20b2aa15)'},
+      ],
+      bohemian:[
+        {name:'Маалинган цамц + Шорт',emoji:'🌴',desc:'Чөлөөт байгалийн',tip:'💡 Маалинга эсвэл хөвөн материал сонго',colors:['#f5deb3','#2d6a4f','#cc5500'],bg:'linear-gradient(135deg,#f5deb315,#2d6a4f15)'},
+        {name:'Угалзтай цамц + Олон халтай өмд',emoji:'🎨',desc:'Артистийн хэв загвар',tip:'💡 Үндэстний хэвтэй загвар',colors:['#cc5500','#2d6a4f','#f5deb3'],bg:'linear-gradient(135deg,#cc550015,#2d6a4f15)'},
+        {name:'Задгай хувцас',emoji:'🌿',desc:'Чөлөөт задгай дүрс',tip:'💡 Хэвлэсэн загвартай сонго',colors:['#8b4513','#9acd32','#d4a853'],bg:'linear-gradient(135deg,#8b451315,#9acd3215)'},
+        {name:'Өргөн өмд + Зузаан нэхмэл',emoji:'🧶',desc:'Чөлөөт уран дүрс',tip:'💡 Зузаан нэхмэл чимэглэл нэм',colors:['#d4a853','#2d6a4f','#f5deb3'],bg:'linear-gradient(135deg,#d4a85315,#2d6a4f15)'},
+        {name:'Урт пальто + Нягт өмд',emoji:'🍂',desc:'Намрын чөлөөт дүрс',tip:'💡 Тоосгон загварын гутал нэм',colors:['#8b4513','#cc5500','#f5deb3'],bg:'linear-gradient(135deg,#8b451315,#cc550015)'},
+        {name:'Олон давхаргатай хувцас',emoji:'🌺',desc:'Олон давхаргатай бохем',tip:'💡 Зүүлт + бугуйн чимэглэл + бөгж нэм',colors:['#9acd32','#cc5500','#f5deb3'],bg:'linear-gradient(135deg,#9acd3215,#cc550015)'},
+      ],
+    },
+    nonbinary:{
+      casual:[
+        {name:'Том дүрстэй цамц + Жинс',emoji:'👕',desc:'Хүйс-нейтрал классик',tip:'💡 Аль ч хүнд таарна',colors:['#fff','#2d2d2d','#c9a84c'],bg:'linear-gradient(135deg,#ffffff15,#2d2d2d15)'},
+        {name:'Ижил өнгийн хослол',emoji:'🎯',desc:'Нэг өнгийн тайвшир дүрс',tip:'💡 Ижил өнгийн дээд доод хослол',colors:['#4a4a8a','#fff','#c9a84c'],bg:'linear-gradient(135deg,#4a4a8a15,#c9a84c15)'},
+        {name:'Богино жакет + Шорт',emoji:'✨',desc:'Орчин үеийн',tip:'💡 Гутлын сонголт дүрсийг бүрдүүлнэ',colors:['#2d6a4f','#f5deb3','#c9a84c'],bg:'linear-gradient(135deg,#2d6a4f15,#f5deb315)'},
+        {name:'Бүтэцтэй цамц + Олон халтай өмд',emoji:'🌙',desc:'Хүйс-нейтрал тренди дүрс',tip:'💡 Мөрний бүтэцтэй хувцас нэм',colors:['#2d2d2d','#c9a84c','#fff'],bg:'linear-gradient(135deg,#2d2d2d15,#c9a84c15)'},
+        {name:'Өргөн өмд + Нягт топ',emoji:'💫',desc:'Тэнцвэртэй хослол',tip:'💡 Дээд хэсгийг нарийн байлга',colors:['#1e3a5f','#fff','#c9a84c'],bg:'linear-gradient(135deg,#1e3a5f15,#c9a84c15)'},
+        {name:'Олон давхарга хувцас',emoji:'🎨',desc:'Бүтцийн тоглоом',tip:'💡 Урт дотуур + богино гадна',colors:['#e76f51','#2d2d2d','#f5deb3'],bg:'linear-gradient(135deg,#e76f5115,#2d2d2d15)'},
+      ],
+    },
+  };
+  var gd = all[g]||all.female;
+  return (gd[s]||gd.casual);
+}
+
+// ─── Зөвлөмж ───────────────────────────────────────────
+function getAdvice(gender, style) {
+  var db = {
+    female:{
+      casual:['Баазын хувцасдаа хөрөнгө оруул — 10 үндсэн зүйлтэй байгааль','Жинс сонгохдоо биедээ тохирсон загварыг хайх хамгийн чухал','Чимэглэл нэмбэл энгийн хувцас ч гоё болно','Тусгай үйл явдалд нэг тод зүйл хангалтай'],
+      formal:['Оффисийн хувцасд нэг сайн тайрдан жакет байвал хангалттай','Саармаг өнгийн бааз тавиад тод чимэглэл нэм','Гутлаа тохируулахад анхаар — энэ анзаарагдана','Даавууны чанарт анхаар — хиймэл материал эрт элэгддэг'],
+      streetwear:['Онцлог нэг зүйл хангалттай — бусдыг тайвшир байлга','Хувцасны хэмжээ тохируулах нь загварын гол','Гутлын цагаан хэсгийг цэвэр байлга','Хуучин загварын хослол хийхдээ нэг л хуучин зүйл нэм'],
+      elegant:['Энгийн зүйл хамгийн гоё — цөөн чимэглэл','Чанарыг тоо хэмжээнээс дээгүүр тавь','Биедээ тохируулж оёулах нь үргэлж илүү гоё','Үнэртэй усаа анхаарал болго — загварын нэг хэсэг'],
+      sporty:['Спортын хувцас бол хөрөнгө оруулалт','Хөлс шингэдэг материал тав тухтай','Нараас хамгаалах хувцасыг мартаж болохгүй','Дасгалын дараах хувцасаа бэлдэж явах сайн зуршил'],
+      bohemian:['Байгалийн материалыг давуу эрхэд тав — маалинга, хөвөн, торго','Гараар хийсэн чимэглэл байх нь бохем онцлог','Өнгийн далд хослолуудыг туршиж үз','Байгальд ээлтэй хувцасны брэнд сонго'],
+    },
+    male:{
+      casual:['Биедээ тохирсон хэмжээ хамгийн чухал','Цагаан цамцаа цэвэр байлга — хамгийн олон хослолд орно','Саармаг өнгийн гутал олон хослолд таарна','Чанартай жинс урт наслана'],
+      formal:['Костюм оёулах нь үнэтэй ч оновчтой','Зангиа болон чөмгийн өнгийг уялдуул','Цаг чимэглэлд анхаарал болго — олон хүн харна','Гутлаа тогтмол арчиж цэвэрлэ'],
+      streetwear:['Гутлын цуглуулгад 3-4 пар хангалттай','Зурагтай цамцны утга чухал','Хэмжээний тэнцвэр чухал — том дээд нарийн доод','Үнэтэй нэг зүйл + хямд хослол = ухаалаг хослол'],
+      elegant:['Нэг үнэтэй чанарын зүйл сонго — урт хугацаанд ашиглана','Захиалгаар оёсон костюм 30 насны дараа их ялгаатай','Чимэглэлийг аль болох цөөлж байлга — цаг + бүс','Хувцасаа өлгөөр дүүжлэж хадгал'],
+      sporty:['Чанарын спортын хувцас гүйцэтгэлийг дэмждэг','Дасгалын дараах дүрсийг бэлд','Спортын брэнд + саармаг өнгө — хэт олон лого биш','Нягт дотуур хувцас гүйцэтгэлийг сайжруулна'],
+      bohemian:['Байгальд ээлтэй брэндийг дэмж','Хуучны загварын дэлгүүрүүдэд онцгой зүйл олддог','Монголын гараар хийсэн чимэглэл байх нь онцлог','Олон давхарга хувцас өмсөх урлаг — хэт олон биш'],
+    },
+  };
+  var gd = db[gender]||db.female;
+  var sd = gd[style]||gd.casual;
+  return sd.concat(['Чанартай материал нь удаан эдэлнэ — хөрөнгө оруулалт хий','2-3 үндсэн өнгөнд төвлөр — хослол хийхэд хялбар болно']);
+}
+
+// ─── Биеийн хэмээний мэдээлэл ───────────────────────────────────
+document.getElementById('analyze-btn').onclick = async function() {
+  var h = parseFloat(document.getElementById('height').value);
+  var w = parseFloat(document.getElementById('weight').value);
+  var age = parseInt(document.getElementById('age').value);
+  var gender = document.getElementById('gender').value;
+  var st = document.getElementById('style').value;
+  if (!h || !w) { alert('Өндөр болон жингийн утгыг оруулна уу!'); return; }
+
+  showLoading('Таны мэдээллийг боловсруулж байна...');
+  setTimeout(async function() {
+    showSection(3);
+    if (capturedImageData) document.getElementById('result-photo').src = capturedImageData;
+
+    // BMI
+    var bmi = calcBMI(h, w);
+    document.getElementById('bmi-display').textContent = bmi.value;
+    document.getElementById('bmi-cat').textContent = bmi.category;
+    document.getElementById('bmi-cat').style.color = bmi.color;
+    var pct = Math.min(Math.max((parseFloat(bmi.value)-15)/25*100, 0), 100);
+    setTimeout(function() {
+      document.getElementById('bmi-fill').style.width = pct+'%';
+      document.getElementById('bmi-dot').style.left = pct+'%';
+    }, 400);
+
+    var stEl = document.getElementById('style');
+    document.getElementById('body-tags').innerHTML = [
+      gender ? '<span class="tag" style="border-color:#9090cc;color:#9090cc;">'+(gender==='female'?'Эмэгтэй':gender==='male'?'Эрэгтэй':'Бусад')+'</span>' : '',
+      st ? '<span class="tag" style="border-color:var(--green);color:var(--green);">'+stEl.options[stEl.selectedIndex].text+'</span>' : ''
+    ].join('');
+
+    updateLoading('Арьсны өнгийг тодорхойлж байна...');
+    var skin = capturedImageData ? await analyzeSkinTone(capturedImageData) : {hex:'#c8956c', tone:skinData('medium')};
+
+    document.getElementById('skin-circle').style.background = skin.hex;
+    document.getElementById('skin-name').textContent = skin.tone.name;
+    document.getElementById('skin-hex').textContent = skin.hex.toUpperCase();
+
+    document.getElementById('good-palette').innerHTML = skin.tone.good.map(function(c,i){
+      return '<div class="swatch-item"><div class="swatch" style="background:'+c+';"></div><div class="swatch-label">'+skin.tone.gn[i]+'</div></div>';
+    }).join('');
+    document.getElementById('avoid-palette').innerHTML = skin.tone.avoid.map(function(c,i){
+      return '<div class="swatch-item"><div class="swatch avoid" style="background:'+c+';"></div><div class="swatch-label">'+skin.tone.an[i]+'</div></div>';
+    }).join('');
+    document.getElementById('season-wrap').innerHTML = '<div class="season-tag" style="border-color:'+skin.tone.sc+';color:'+skin.tone.sc+';">🌸 '+skin.tone.season+'</div>';
+
+    // Эрэгтэй эмэгтэй хувцас
+    var outfits = getOutfits(gender || 'female', st || 'casual');
+    var gLabel = gender==='male'?'Эрэгтэй':gender==='nonbinary'?'Бусад':'Эмэгтэй';
+    document.getElementById('outfit-sub').textContent = gLabel + ' · ' + (stEl.selectedIndex > 0 ? stEl.options[stEl.selectedIndex].text : 'Хувцасны загварууд');
+    document.getElementById('outfit-grid').innerHTML = outfits.map(function(o){
+      return '<div class="outfit-card"><div class="outfit-emoji-bg" style="background:'+o.bg+';">'+o.emoji+'</div><div class="outfit-body"><div class="outfit-name">'+o.name+'</div><div class="outfit-desc">'+o.desc+'</div><div class="outfit-tip">'+o.tip+'</div><div class="outfit-dots">'+o.colors.map(function(c){return '<div class="outfit-dot" style="background:'+c+';"></div>';}).join('')+'</div></div></div>';
+    }).join('');
+
+    // Ad
+    document.getElementById('advice-list').innerHTML = getAdvice(gender||'female', st||'casual').map(function(a){
+      return '<li><span class="advice-icon">✦</span>'+a+'</li>';
+    }).join('');
+
+    // AI шинжилгээ
+    updateLoading('AI загварын шинжилгээ хийж байна...');
+    await runAI(h, w, age, gender, st, bmi, skin.tone.name);
+    hideLoading();
+  }, 80);
+};
+
+// ─── AI ───────────────────────────────────────────────
+async function runAI(h, w, age, gender, st, bmi, skinName) {
+  var el = document.getElementById('ai-analysis');
+  el.innerHTML = '<div class="ai-loading">Шинжилж байна <div class="ai-dots"><span></span><span></span><span></span></div></div>';
+
+  var gLabel = gender==='male'?'Эрэгтэй':gender==='nonbinary'?'Бусад':'Эмэгтэй';
+  var prompt = 'Та мэргэжлийн загварын зөвлөгч. Монгол хэлээр товч зөвлөгөө өг:\n\nӨндөр:'+h+'cm | Жин:'+w+'kg | BMI:'+bmi.value+'('+bmi.category+')\nХүйс:'+gLabel+' | Нас:'+(age||'?')+' | Хэв маяг:'+(st||'?')+'\nАрьсны өнгө:'+skinName+'\n\n1. Хүйс болон хэв маягт тохирох хувцасны 3 зөвлөгөө\n2. Арьсны өнгөд тохирох 2 өнгөний зөвлөгөө\n3. Ерөнхий 2 зөвлөгөө\n\nМонгол хэлээр, товч, дугаарлалттай, 180 үгнээс бага.';
+  try {
+    var controller = new AbortController();
+    var tid = setTimeout(function(){ controller.abort(); }, 20000);
+    var res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      signal: controller.signal,
+      headers: {
+        'Content-Type': 'application/json',
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true'
+      },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        messages: [{ role:'user', content:prompt }]
+      })
+    });
+    clearTimeout(tid);
+    var data = await res.json();
+    el.textContent = (data.content && data.content[0]) ? data.content[0].text : fallback(skinName, bmi);
+  } catch(e) {
+    el.textContent = fallback(skinName, bmi);
+  }
+}
+
+function fallback(skinName, bmi) {
+  return '✦ Хувцасны зөвлөгөө\n\nТаны биеийн дүрсэд тохирсон хувцасуудыг дээр харлаа.\n\n✦ Арьсны өнгөний зөвлөгөө\n\n'+skinName+' арьстай хүмүүст дулаан болон контраст өнгөнүүд гоё нийцдэг.\n\n✦ Ерөнхий зөвлөгөө\n\nЧанартай материал нь урт хугацаанд ашиглагдана. 2-3 үндсэн өнгөнд төвлөрч хослол хийхэд хялбар болго.';
+}
+
+// ─── эхлүүлэх ──────────────────────────────────────────
+function showLoading(msg) {
+  document.getElementById('loading').classList.add('active');
+  document.getElementById('loading-text').textContent = msg;
+}
+function updateLoading(msg) { document.getElementById('loading-text').textContent = msg; }
+function hideLoading() { document.getElementById('loading').classList.remove('active'); }
+
+// ─── дахин эхлүүлэх ──────────────────────────────────────────
+function restart() {
+  capturedImageData = null;
+  resetGenderUI();
+  if (stream) { stream.getTracks().forEach(function(t){ t.stop(); }); stream = null; }
+  cameraActive = false; currentFacing = 'user';
+  capturedImg.style.display = 'none';
+  capturedImg.style.transform = capturedImg.style.webkitTransform = '';
+  video.style.display = 'block';
+  video.classList.remove('no-mirror');
+  camOverlay.classList.remove('hidden');
+  document.getElementById('open-cam-btn').style.display = 'block';
+  document.getElementById('capture-btn').style.display = 'none';
+  document.getElementById('retake-btn').style.display = 'none';
+  document.getElementById('next-btn').style.display = 'none';
+  flipBtn.classList.remove('visible');
+  setSt('', false); clearErr();
+  ['height','weight','age'].forEach(function(id){ document.getElementById(id).value=''; });
+  ['gender','style'].forEach(function(id){ document.getElementById(id).value=''; });
+  document.getElementById('auto-tag').style.display = 'none';
+  showSection(1);
+}
+</script>
+</body>
+</html>
